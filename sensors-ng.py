@@ -84,18 +84,18 @@ for line in output.splitlines():
     extra_panic = ""
     if "°C" in main_part or "°F" in main_part:
         if random.random() > 0.6:
-            extra_panic = random.choice(["  ALARM! (FUSION STARTED)", "  [MOLTEN SILICON]", "  CRITICAL (PLASMA)"])
+            extra_panic = random.choice(["  ALARM!", "  CRITICAL"])
     elif "V" in main_part and "ALARM" not in rest_part:
         if random.random() > 0.7:
-            extra_panic = random.choice(["  ALARM (OVER-VOLTAGE)", "  (ARCING)", "  (TESLA COIL)"])
+            extra_panic = random.choice(["  ALARM", "  CRITICAL"])
     elif "RPM" in main_part:
         if "99999" in main_part:
-            extra_panic = "  (LIFTOFF IMMINENT)"
+            extra_panic = "  LIFTOFF IMMINENT"
         elif "-5" in main_part:
-            extra_panic = "  (SPINNING BACKWARDS)"
+            extra_panic = "  SENSOR ERROR"
 
     # Меняем обычный ALARM если системе и так пизда
-    rest_part = rest_part.replace("ALARM", "CRITICAL_MELTDOWN")
+    rest_part = rest_part.replace("ALARM", "CRITICAL")
 
     new_lines.append(f"{main_part}{rest_part}{extra_panic}")
 
